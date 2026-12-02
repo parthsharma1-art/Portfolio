@@ -1,29 +1,28 @@
-# Parth Sharma — Java Backend Developer Portfolio
+# Parth Sharma — Full Stack Java Developer Portfolio
 
-A developer portfolio inspired by the minimal, high-contrast, editorial aesthetics of [parthh.in](https://parthh.in/). Designed to highlight backend systems engineering, REST API architecture, distributed concurrency control, and production experience.
+A clean, dark-mode developer portfolio built with Next.js 14, TypeScript, and Tailwind CSS. Showcases Full Stack Java engineering (Java 21, Spring Boot, React.js, MongoDB, Redis, AWS), startup experience at AetherAI Technologies, featured SaaS projects, and a password-protected Owner Resume Manager.
 
 ---
 
-## ⚡ Highlights & Features
+## ⚡ Features
 
-- **Editorial Dark Aesthetic**: Near-black charcoal surfaces (`#08090d`, `#0f1118`), electric cyan accents (`#38bdf8`), typography pairings with *Outfit* and *Inter*.
-- **Interactive Backend Architecture Visualization**: Real-time animated request lifecycle demonstration across Client → Spring Boot Controller & Filter Layer → Redis Distributed Lock & Cache → MongoDB Cluster.
-- **Developer Command Palette (`⌘K` / `Ctrl+K`)**: Rapid navigation, direct resume downloads, email copy, and social links accessible from anywhere on the page via keyboard.
-- **Dual Resume Showcase**: Dedicated download options for **Java Backend Developer (Primary)** and **Software Engineer** roles with direct ImageKit CDN hosting and cross-origin blob downloads.
-- **Comprehensive Project Case Studies**: Interactive modals detailing architecture data flows, concurrency challenges (Redis Redlock), Stripe webhook idempotency, and GridFS storage mechanisms.
-- **Engineering Principles**: Focus on clean code, secure authentication, API contracts, concurrency control, caching, and automated testing.
-- **Direct Email Client Integration**: Smart "Copy Email" notification and one-click direct Gmail Web compose window alongside the validated contact form.
+- **Full Stack Java Focus**: Highlights Java 21, Spring Boot 3, Spring Security, React.js, MongoDB Atlas, Redis caching, AWS deployments, and automated JUnit + Playwright testing.
+- **Interactive Hero Blueprint**: Toggleable Full-Stack Stack Flow and Track Record snapshot right in the hero.
+- **Password-Protected Resume Manager**: Owner-only modal (accessible via the Resume section, Footer, or `⌘K` / `Ctrl+K`) authenticated with `ADMIN_EMAIL` + `ADMIN_PASSWORD` and `HttpOnly` HMAC session cookies to publish a new ImageKit resume PDF URL live across the entire site.
+- **Filterable Skills Matrix**: Interactive category filter across Backend, Frontend, Data & Security, and Cloud/Testing/AI.
+- **Project Case Studies**: Detailed interactive modals covering REST API counts, challenges solved, architecture, and live demos.
+- **Developer Command Palette (`⌘K` / `Ctrl+K`)**: Quick navigation, instant resume download/view, email copy, and owner login.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 14 (App Router, Static Export)
+- **Framework**: Next.js 14 (App Router + API Routes)
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS, Vanilla CSS custom glassmorphism utilities
-- **Motion & Interactions**: Framer Motion
+- **Styling**: Tailwind CSS & custom glassmorphism utilities
+- **Animations**: Framer Motion
 - **Icons**: Lucide React
-- **Email Service**: EmailJS Browser SDK (optional client-side delivery with graceful fallback)
+- **Contact**: EmailJS Browser SDK
 
 ---
 
@@ -32,33 +31,38 @@ A developer portfolio inspired by the minimal, high-contrast, editorial aestheti
 ### Prerequisites
 
 - Node.js 18.x or 20.x LTS
-- npm or yarn or pnpm
+- npm
 
-### Installation
+### Installation & Environment Variables
 
 ```bash
-# Clone repository
 git clone https://github.com/parthsharma1-art/Portfolio.git
 cd Portfolio
-
-# Install dependencies
 npm install
 ```
 
-### Environment Variables (Optional)
-
-Create a `.env.local` file in the root directory based on `.env.example`:
+Create `.env.local` in the root directory (based on `.env.example`):
 
 ```env
-# EmailJS configuration for the contact form
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
-
-# Custom ImageKit CDN Resume URLs (defaults to production files if omitted)
+# Default Resume ImageKit URL
 NEXT_PUBLIC_SOFTWARE_DEVELOPER_RESUME_URL=https://ik.imagekit.io/xuh3db9z6/Parth_Sharma_Software_Developer_Resume.pdf
-NEXT_PUBLIC_SOFTWARE_ENGINEER_RESUME_URL=https://ik.imagekit.io/xuh3db9z6/Parth_Sharma_Software_Developer_Resume.pdf
+
+# Owner Authentication for the Resume Manager
+ADMIN_EMAIL=parthsharma2640@gmail.com
+ADMIN_PASSWORD=your_strong_secret_password
+ADMIN_SESSION_SECRET=optional_random_32_char_secret
+
+# Persistent Storage for Vercel Serverless (choose one)
+# Option 1 (Recommended): Upstash Redis REST API
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+
+# Option 2: GitHub Gist API
+GITHUB_GIST_ID=
+GITHUB_TOKEN=
 ```
+
+> **Note on Persistence**: Locally (`npm run dev`), updates made via the Owner Resume Manager are saved to `data/resume-config.json`. On Vercel production, configure either Upstash Redis (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) or a GitHub Gist (`GITHUB_GIST_ID` + `GITHUB_TOKEN`) in your Vercel Project Environment Variables so updates persist globally for all visitors.
 
 ### Running Locally
 
@@ -66,42 +70,13 @@ NEXT_PUBLIC_SOFTWARE_ENGINEER_RESUME_URL=https://ik.imagekit.io/xuh3db9z6/Parth_
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 📦 Production Build & Deployment
-
-To create an optimized production static bundle:
+## 📦 Production Build
 
 ```bash
 npm run build
+npm run start
 ```
-
-The output will be placed in the `/out` directory ready to be served by any static hosting provider (Vercel, Netlify, Cloudflare Pages, AWS S3 / CloudFront, GitHub Pages).
-
-### Netlify Deployment
-
-The project includes `netlify.toml` configured for automated static deploys:
-- Build command: `npm run build`
-- Publish directory: `out`
-- Single Page App redirect rule: `/* -> /index.html`
-
----
-
-## 👤 Profile & Experience
-
-- **Name**: Parth Sharma
-- **Role**: Java Backend Developer
-- **Education**: B.Tech in Computer Science & Engineering (2026 graduate)
-- **Location**: Noida / Ghaziabad, Uttar Pradesh, India
-- **Experience**: Backend Engineer & Backend Intern at AetherAI, Inc.
-- **GitHub**: [parthsharma1-art](https://github.com/parthsharma1-art)
-- **LinkedIn**: [parth-sharma-47a116292](https://linkedin.com/in/parth-sharma-47a116292/)
-- **Email**: `parthsharma2640@gmail.com`
-
----
-
-## 📄 License
-
-MIT License. Designed and engineered by Parth Sharma.

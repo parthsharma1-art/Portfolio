@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, useRef, FormEvent } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, FormEvent } from 'react'
 import {
   Mail,
   Linkedin,
@@ -14,6 +13,7 @@ import {
   Copy,
   Check,
   ExternalLink,
+  Phone,
 } from 'lucide-react'
 import emailjs from '@emailjs/browser'
 
@@ -88,194 +88,178 @@ export default function Contact() {
         PUBLIC_KEY
       )
       setStatus('success')
-      setStatusMsg('Thank you! Your message has been sent successfully. I will get back to you promptly.')
+      setStatusMsg('Thanks for reaching out! I received your note and will reply soon.')
       setForm({ name: '', email: '', message: '' })
       setErrors({})
     } catch (error) {
       console.error('Email send error:', error)
       setStatus('error')
-      setStatusMsg('Unable to send message directly. Please feel free to email me directly at parthsharma2640@gmail.com.')
+      setStatusMsg('Could not send directly right now. Please email me at parthsharma2640@gmail.com.')
     } finally {
       setIsSending(false)
     }
   }
 
-  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=parthsharma2640@gmail.com&su=Inquiry%20via%20Portfolio`
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=parthsharma2640@gmail.com&su=Hello%20Parth%20-%20Full%20Stack%20Java%20Role`
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 relative bg-surface/40">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Heading */}
-        <div className="mb-14">
-          <span className="text-xs font-mono uppercase tracking-wider text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
-            Get In Touch
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100 mt-4 mb-2">
-            Have a backend challenge in mind?
+    <section id="contact" className="py-20 px-4 sm:px-6 border-t border-white/[0.07]">
+      <div className="max-w-5xl mx-auto">
+        <div className="mb-12">
+          <p className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">
+            Contact
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100 mb-2">
+            Let&apos;s get in touch.
           </h2>
-          <p className="text-slate-400 max-w-xl text-sm sm:text-base">
-            I&apos;m open to Java Backend Developer and Software Engineer opportunities. Let&apos;s connect.
+          <p className="text-zinc-400 max-w-xl text-sm sm:text-base">
+            Hiring for a Full Stack Java Developer role or want to talk about a project? Send a note or reach out directly.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Direct Contact Details & Links */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="glass-card rounded-2xl p-6 border border-white/[0.08] space-y-5">
-              <h3 className="text-base font-bold text-white mb-4">
-                Direct Contact
-              </h3>
-
-              {/* Email item with Copy button */}
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface/70 border border-white/[0.05]">
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* Direct Details */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="surface-panel rounded-xl divide-y divide-white/[0.06]">
+              <div className="p-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0">
-                    <Mail size={17} />
-                  </div>
-                  <div className="truncate">
-                    <p className="text-[11px] font-mono text-slate-400">Email Address</p>
+                  <Mail size={16} className="text-zinc-400 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-mono text-zinc-500">Email</p>
                     <a
                       href="mailto:parthsharma2640@gmail.com"
-                      className="text-xs sm:text-sm font-semibold text-slate-200 hover:text-accent transition-colors truncate block"
+                      className="text-sm font-medium text-zinc-200 hover:text-sky-400 transition-colors truncate block"
                     >
                       parthsharma2640@gmail.com
                     </a>
                   </div>
                 </div>
-
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  title="Copy email to clipboard"
-                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
+                  title="Copy email"
+                  className="p-2 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors cursor-pointer shrink-0"
                 >
                   {copiedEmail ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
                 </button>
               </div>
 
-              {/* Location item */}
-              <div className="flex items-center gap-3 p-3.5 rounded-xl bg-surface/70 border border-white/[0.05]">
-                <div className="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
-                  <MapPin size={17} />
-                </div>
+              <div className="p-4 flex items-center gap-3">
+                <Phone size={16} className="text-zinc-400 shrink-0" />
                 <div>
-                  <p className="text-[11px] font-mono text-slate-400">Location</p>
-                  <p className="text-xs sm:text-sm font-semibold text-slate-200">
-                    Noida / Ghaziabad, UP, India
+                  <p className="text-[11px] font-mono text-zinc-500">Phone</p>
+                  <a
+                    href="tel:+917817971083"
+                    className="text-sm font-medium text-zinc-200 hover:text-sky-400 transition-colors"
+                  >
+                    +91-7817971083
+                  </a>
+                </div>
+              </div>
+
+              <div className="p-4 flex items-center gap-3">
+                <MapPin size={16} className="text-zinc-400 shrink-0" />
+                <div>
+                  <p className="text-[11px] font-mono text-zinc-500">Location</p>
+                  <p className="text-sm font-medium text-zinc-200">
+                    Ghaziabad / Noida, Uttar Pradesh, India
                   </p>
                 </div>
               </div>
-
-              {/* Social Profiles */}
-              <div className="pt-2 flex items-center gap-3">
-                <a
-                  href="https://linkedin.com/in/parth-sharma-47a116292/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/[0.06] hover:border-accent/40 text-xs font-semibold transition-all flex items-center justify-center gap-2"
-                >
-                  <Linkedin size={15} className="text-sky-400" />
-                  <span>LinkedIn</span>
-                  <ExternalLink size={12} className="opacity-60" />
-                </a>
-
-                <a
-                  href="https://github.com/parthsharma1-art"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/[0.06] hover:border-accent/40 text-xs font-semibold transition-all flex items-center justify-center gap-2"
-                >
-                  <Github size={15} className="text-slate-300" />
-                  <span>GitHub</span>
-                  <ExternalLink size={12} className="opacity-60" />
-                </a>
-              </div>
             </div>
 
-            {/* Quick Gmail Compose Card */}
-            <div className="p-4 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold text-emerald-400">
-                  Prefer sending via Google?
-                </p>
-                <p className="text-[11px] text-slate-400 mt-0.5">
-                  Compose directly in Gmail with prefilled recipient.
-                </p>
-              </div>
+            <div className="flex items-center gap-3">
               <a
-                href={gmailComposeUrl}
+                href="https://linkedin.com/in/parth-sharma-47a116292/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-1.5 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-medium border border-emerald-500/30 transition-colors whitespace-nowrap"
+                className="flex-1 py-2.5 px-3 rounded-lg border border-white/10 hover:border-white/25 text-zinc-200 hover:text-white text-xs font-medium transition-colors flex items-center justify-center gap-2"
               >
-                Open Gmail ↗
+                <Linkedin size={14} className="text-sky-400" />
+                <span>LinkedIn</span>
+                <ExternalLink size={12} className="opacity-60" />
+              </a>
+
+              <a
+                href="https://github.com/parthsharma1-art"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-2.5 px-3 rounded-lg border border-white/10 hover:border-white/25 text-zinc-200 hover:text-white text-xs font-medium transition-colors flex items-center justify-center gap-2"
+              >
+                <Github size={14} />
+                <span>GitHub</span>
+                <ExternalLink size={12} className="opacity-60" />
               </a>
             </div>
+
+            <a
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full py-2.5 px-4 rounded-lg border border-white/10 hover:border-white/25 text-center text-xs text-zinc-300 hover:text-white transition-colors"
+            >
+              Compose directly in Gmail ↗
+            </a>
           </div>
 
-          {/* Right Column: Contact Message Form */}
+          {/* Contact Form */}
           <div className="lg:col-span-7">
-            <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/[0.08]">
-              <h3 className="text-base font-bold text-white mb-6">
-                Send a Message
-              </h3>
-
+            <div className="surface-panel rounded-xl p-6 sm:p-7">
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                {/* Name Input */}
-                <div>
-                  <label htmlFor="name" className="block text-xs font-mono text-slate-400 mb-1.5">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={form.name}
-                    onChange={(e) => {
-                      setForm({ ...form, name: e.target.value })
-                      if (errors.name) setErrors({ ...errors, name: undefined })
-                    }}
-                    placeholder="John Doe"
-                    className={`w-full px-4 py-2.5 rounded-xl bg-surface/80 text-sm text-slate-200 border transition-colors focus:outline-none ${
-                      errors.name
-                        ? 'border-rose-500 focus:border-rose-400'
-                        : 'border-white/10 focus:border-accent'
-                    }`}
-                  />
-                  {errors.name && (
-                    <p className="text-[11px] text-rose-400 mt-1">{errors.name}</p>
-                  )}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="name" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                      Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={form.name}
+                      onChange={(e) => {
+                        setForm({ ...form, name: e.target.value })
+                        if (errors.name) setErrors({ ...errors, name: undefined })
+                      }}
+                      placeholder="Your name"
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#0a0b0e] text-sm text-zinc-100 border transition-colors focus:outline-none ${
+                        errors.name
+                          ? 'border-rose-500 focus:border-rose-400'
+                          : 'border-white/10 focus:border-sky-400'
+                      }`}
+                    />
+                    {errors.name && (
+                      <p className="text-[11px] text-rose-400 mt-1">{errors.name}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={form.email}
+                      onChange={(e) => {
+                        setForm({ ...form, email: e.target.value })
+                        if (errors.email) setErrors({ ...errors, email: undefined })
+                      }}
+                      placeholder="you@company.com"
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#0a0b0e] text-sm text-zinc-100 border transition-colors focus:outline-none ${
+                        errors.email
+                          ? 'border-rose-500 focus:border-rose-400'
+                          : 'border-white/10 focus:border-sky-400'
+                      }`}
+                    />
+                    {errors.email && (
+                      <p className="text-[11px] text-rose-400 mt-1">{errors.email}</p>
+                    )}
+                  </div>
                 </div>
 
-                {/* Email Input */}
                 <div>
-                  <label htmlFor="email" className="block text-xs font-mono text-slate-400 mb-1.5">
-                    Your Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={form.email}
-                    onChange={(e) => {
-                      setForm({ ...form, email: e.target.value })
-                      if (errors.email) setErrors({ ...errors, email: undefined })
-                    }}
-                    placeholder="john@example.com"
-                    className={`w-full px-4 py-2.5 rounded-xl bg-surface/80 text-sm text-slate-200 border transition-colors focus:outline-none ${
-                      errors.email
-                        ? 'border-rose-500 focus:border-rose-400'
-                        : 'border-white/10 focus:border-accent'
-                    }`}
-                  />
-                  {errors.email && (
-                    <p className="text-[11px] text-rose-400 mt-1">{errors.email}</p>
-                  )}
-                </div>
-
-                {/* Message Input */}
-                <div>
-                  <label htmlFor="message" className="block text-xs font-mono text-slate-400 mb-1.5">
+                  <label htmlFor="message" className="block text-xs font-mono text-zinc-400 mb-1.5">
                     Message
                   </label>
                   <textarea
@@ -287,11 +271,11 @@ export default function Contact() {
                       setForm({ ...form, message: e.target.value })
                       if (errors.message) setErrors({ ...errors, message: undefined })
                     }}
-                    placeholder="Tell me about your team, project, or role..."
-                    className={`w-full px-4 py-2.5 rounded-xl bg-surface/80 text-sm text-slate-200 border transition-colors focus:outline-none resize-none ${
+                    placeholder="Tell me about the role or project..."
+                    className={`w-full px-3.5 py-2.5 rounded-lg bg-[#0a0b0e] text-sm text-zinc-100 border transition-colors focus:outline-none resize-none ${
                       errors.message
                         ? 'border-rose-500 focus:border-rose-400'
-                        : 'border-white/10 focus:border-accent'
+                        : 'border-white/10 focus:border-sky-400'
                     }`}
                   />
                   {errors.message && (
@@ -299,40 +283,36 @@ export default function Contact() {
                   )}
                 </div>
 
-                {/* Status Alert Banner */}
                 {status !== 'idle' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className={`p-3 rounded-xl text-xs flex items-center gap-2 border ${
+                  <div
+                    className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
                       status === 'success'
                         ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
                         : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
                     }`}
                   >
                     {status === 'success' ? (
-                      <CheckCircle size={16} className="shrink-0" />
+                      <CheckCircle size={15} className="shrink-0" />
                     ) : (
-                      <AlertCircle size={16} className="shrink-0" />
+                      <AlertCircle size={15} className="shrink-0" />
                     )}
                     <span>{statusMsg}</span>
-                  </motion.div>
+                  </div>
                 )}
 
-                {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="w-full py-3 px-6 rounded-xl bg-accent text-dark font-semibold text-sm hover:bg-sky-300 transition-colors btn-glow cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm transition-colors cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isSending ? (
                     <>
-                      <Loader2 size={16} className="animate-spin" />
-                      <span>Sending Message...</span>
+                      <Loader2 size={15} className="animate-spin" />
+                      <span>Sending...</span>
                     </>
                   ) : (
                     <>
-                      <Send size={15} />
+                      <Send size={14} />
                       <span>Send Message</span>
                     </>
                   )}

@@ -11,7 +11,7 @@ import Footer from './sections/Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-surface-base text-slate-100 selection:bg-sky-500/20 selection:text-sky-300">
+    <main className="min-h-screen bg-[#0a0b0e] text-zinc-100">
       <Navbar />
       <Hero />
       <About />

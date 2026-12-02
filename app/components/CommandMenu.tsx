@@ -19,8 +19,10 @@ import {
   X,
   ExternalLink,
   Terminal,
+  Lock,
 } from 'lucide-react'
-import { RESUME_CONFIGS, downloadResumeFile } from '../config/resumes'
+import { downloadResumeFile } from '../config/resumes'
+import { useResume } from '../context/ResumeContext'
 
 interface CommandItem {
   id: string
@@ -39,6 +41,7 @@ export default function CommandMenu({
   isOpen: boolean
   onClose: () => void
 }) {
+  const { resume, openAdminModal } = useResume()
   const [search, setSearch] = useState('')
   const [copied, setCopied] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -102,7 +105,7 @@ export default function CommandMenu({
     {
       id: 'nav-skills',
       title: 'Technical Skills',
-      subtitle: 'Java, Spring Boot, Redis, MongoDB stack',
+      subtitle: 'Java 21, Spring Boot, React.js, MongoDB, Redis, AWS',
       icon: Cpu,
       category: 'Navigation',
       action: () => navigateTo('skills'),
@@ -110,8 +113,8 @@ export default function CommandMenu({
     },
     {
       id: 'nav-principles',
-      title: 'Engineering Principles',
-      subtitle: 'Architecture & code standards',
+      title: 'Engineering Habits',
+      subtitle: 'Clean code, security & testing standards',
       icon: Code2,
       category: 'Navigation',
       action: () => navigateTo('principles'),
@@ -128,28 +131,37 @@ export default function CommandMenu({
 
     // Resumes
     {
-      id: 'resume-java',
-      title: 'Download Software Developer Resume',
-      subtitle: 'Primary Resume · Software Developer (Java, Spring Boot, Microservices)',
+      id: 'resume-download',
+      title: 'Download Resume (PDF)',
+      subtitle: `${resume.title} · Latest ImageKit PDF`,
       icon: Download,
       category: 'Resumes',
       action: () => {
-        const javaResume = RESUME_CONFIGS.find((r) => r.id === 'software-developer') || RESUME_CONFIGS[0]
-        if (javaResume) downloadResumeFile(javaResume.url, javaResume.filename)
+        downloadResumeFile(resume.url, resume.filename)
         onClose()
       },
-      shortcut: 'J',
+      shortcut: 'R',
     },
     {
-      id: 'resume-swe',
-      title: 'Download Software Engineer Resume',
-      subtitle: 'Target: General SWE & developer roles',
-      icon: Download,
+      id: 'resume-view',
+      title: 'View Resume in Browser',
+      subtitle: 'Opens the current live resume PDF in a new tab',
+      icon: ExternalLink,
       category: 'Resumes',
       action: () => {
-        const sweResume = RESUME_CONFIGS.find((r) => r.id === 'software-engineer')
-        if (sweResume) downloadResumeFile(sweResume.url, sweResume.filename)
+        window.open(resume.url, '_blank', 'noopener,noreferrer')
         onClose()
+      },
+    },
+    {
+      id: 'resume-admin',
+      title: 'Owner: Update Resume URL',
+      subtitle: 'Password-protected manager to publish a new ImageKit resume',
+      icon: Lock,
+      category: 'Resumes',
+      action: () => {
+        onClose()
+        openAdminModal()
       },
     },
 

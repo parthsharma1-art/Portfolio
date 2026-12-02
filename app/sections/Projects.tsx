@@ -1,166 +1,142 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import {
-  ExternalLink,
-  Github,
-  Server,
-  Layers,
-  Shield,
-  Zap,
-  ArrowUpRight,
-  Database,
-  CheckCircle2,
-  Lock,
-  Cpu,
-  Activity,
-  Bot,
-  Sparkles,
-  Smartphone,
-} from 'lucide-react'
+import { ExternalLink, Github, ArrowUpRight } from 'lucide-react'
 import ProjectCaseStudyModal, { ProjectData } from '../components/ProjectCaseStudyModal'
 
 const projectsData: ProjectData[] = [
   {
     id: 'ai-recruitment-platform',
-    title: 'AI-Powered Recruitment & Talent Intelligence SaaS',
-    subtitle: 'Full-stack distributed system with Spring AI, Model Context Protocol (MCP) server & Gemini ATS',
-    badge: 'Microservices & GenAI',
+    title: 'AI-Powered End-to-End Recruitment SaaS',
+    subtitle: 'Full-stack platform with 88 REST APIs, Spring AI MCP server, Redis & React 18',
+    badge: 'Full-Stack SaaS',
+    metrics: ['88 REST APIs', '20 Controllers', '20 JUnit Tests'],
     isProfessional: false,
     description:
-      'A full-stack, distributed AI recruitment platform featuring autonomous LLM agents, an MCP server, ATS resume scoring with Gemini API, and dynamic technical interview simulators. Built with Spring Boot (Java 21) for core business logic, FastAPI (Python) for asynchronous AI workloads, and React 18 (Vite) for responsive candidate and recruiter portals.',
+      'Built a complete recruitment platform with dedicated portals for candidates, recruiters, and admins. It pairs a Java 21 and Spring Boot backend (88 REST APIs across 20 controllers) with React 18 on the frontend, Gemini-powered resume screening, real-time chat, and verified Razorpay subscription billing.',
     contributions: [
-      'Microservices Architecture & Orchestration: Architected a distributed platform using Spring Boot (Java 21), FastAPI (Python), and React 18 (Vite) for recruiter and candidate portals, cutting candidate screening turnaround time by over 70%.',
-      'Spring AI & Model Context Protocol (MCP) Server: Engineered a native Model Context Protocol (MCP) server with Spring AI exposing recruitment tools (CandidateMcpTools, JobMcpTools) over SSE endpoints, enabling autonomous LLM agents to query databases and execute workflows in real time.',
-      'AI-Powered ATS Resume Parsing & Semantic Matching: Implemented an intelligent ATS screening engine using Google Gemini API and semantic vector embeddings, parsing multi-format resumes (PDF/DOCX) and calculating ATS match scores against dynamic job requirements.',
-      'Dynamic AI Technical Assessment & Interview Engine: Developed an automated candidate evaluation pipeline featuring dynamic technical test generation and an interactive, multi-turn AI interview simulator with real-time response evaluation and scoring rubrics.',
-      'Enterprise Security, OAuth2 & Bot Protection: Secured public and private endpoints using Spring Security 6 with stateless JWT, role-based access control (RBAC), dual Google OAuth2 social login, and Google reCAPTCHA Enterprise scoring to prevent automated bot submissions.',
-      'Multi-Tier Distributed Caching with Resilient Fallback: Designed a low-latency data access strategy integrating Upstash Redis (TLS) for token blacklisting, session state, and OTP rate-limiting, engineering an in-memory JVM failover mechanism to maintain 99.9% auth service availability during cache outages.',
-      'Real-Time Chat & Collaborative Event System: Integrated Supabase PostgreSQL with Realtime WebSockets using backend-minted custom JWT tokens and Row-Level Security (RLS), enabling instantaneous bi-directional candidate-recruiter messaging and live recruitment notifications.',
-      'Automated Payment Gateways & Subscription Webhooks: Built an end-to-end monetization module integrating Razorpay Payment Gateway with cryptographically verified HMAC SHA-256 webhook handlers, enabling secure transaction processing and tiered recruiter subscription upgrades.',
-      'Asynchronous Cron Pipelines & Zero-Cold-Start Optimization: Engineered asynchronous scheduled batch processors (@Scheduled cron jobs) for periodic resume shortlist evaluation and automated microservice keep-alive pings, eliminating Render/Cloud server cold starts and reducing API latency by ~85%.',
-      'Transactional Communication & Production Observability: Integrated Brevo (Sendinblue) transactional email APIs for automated candidate alerts and verification OTPs, while instrumenting New Relic APM for JVM heap profiling, database transaction tracing, and production telemetry.',
+      'Designed and shipped 88 REST APIs across 20 controllers with dedicated candidate, recruiter, and admin roles.',
+      'Built a native Spring AI Model Context Protocol (MCP) server over SSE (CandidateMcpTools, JobMcpTools) so LLM agents can search applicants and trigger hiring workflows.',
+      'Created an ATS resume parser and semantic matcher using Google Gemini API and vector embeddings for PDF and DOCX resumes.',
+      'Added an automated technical test generator and multi-turn AI interview simulator with live rubric scoring.',
+      'Secured endpoints with Spring Security 6, stateless JWT, role-based access control, Google OAuth 2.0, Bucket4j rate limiting, and reCAPTCHA Enterprise.',
+      'Cut session validation latency by 50% with Upstash Redis caching and an in-memory JVM fallback for high auth availability.',
+      'Integrated Supabase Realtime WebSockets with custom backend-minted JWTs and Row-Level Security for live candidate-recruiter chat.',
+      'Implemented Razorpay checkout and cryptographically verified HMAC SHA-256 webhooks for recruiter subscription tiers.',
+      'Set up @Scheduled async cron jobs for batch shortlisting and microservice keep-alive pings, plus Brevo emails and New Relic APM monitoring.',
+      'Wrote 20 JUnit tests wired into GitHub Actions CI/CD with Dockerized deployments on Render, Vercel, and AWS.',
     ],
     technologies: [
       'Java 21',
       'Spring Boot 3',
-      'Spring AI',
-      'MCP Server',
-      'FastAPI (Python)',
       'React 18',
-      'Google Gemini API',
-      'Redis (Upstash)',
+      'Spring AI & MCP',
       'MongoDB GridFS',
-      'Supabase WebSockets',
+      'Redis',
       'Spring Security 6',
+      'Bucket4j',
+      'Supabase WebSockets',
       'Razorpay',
-      'Docker',
-      'New Relic APM',
+      'JUnit 5',
+      'GitHub Actions',
     ],
     githubUrl: 'https://github.com/parthsharma1-art/AiBasedEndtoEndRecruitmentSystemBackend',
     demoUrl: 'https://ai-based-endto-end-recruitment-syst.vercel.app/',
     architectureSummary:
-      'Distributed microservices architecture utilizing Spring Boot (Java 21) for transaction-heavy business logic and an SSE-based Spring AI MCP server, paired with FastAPI for Python-based AI embeddings and vector similarity pipelines. Secured via Spring Security 6 with Upstash Redis TLS caching, Supabase Realtime WebSockets for bidirectional event streams, and New Relic APM telemetry in production.',
+      'Stateless Spring Boot (Java 21) backend serving 88 REST endpoints and an SSE-based Spring AI MCP server, paired with React 18 portals. Uses Redis for fast session checks and Bucket4j rate limiting, MongoDB GridFS for resume files, and Supabase WebSockets for real-time updates.',
     challenges: [
       {
-        problem: 'Severe cloud container cold starts and high latency during scheduled batch applicant evaluations.',
-        solution: 'Engineered asynchronous @Scheduled cron pipelines with microservice keep-alive pings and background evaluation threads, eliminating cold starts and reducing API latency by ~85%.',
+        problem: 'Repeated database lookups for JWT session checks and API rate limiting slowed down high-traffic endpoints.',
+        solution: 'Added Upstash Redis caching with TTL expiry and an in-memory JVM fallback, cutting session validation time by 50%.',
       },
       {
-        problem: 'Auth service downtime risk and token validation bottlenecks during external Redis cache degradation.',
-        solution: 'Designed a multi-tier caching architecture with Upstash Redis (TLS) and an automatic in-memory JVM failover mechanism, maintaining 99.9% auth service availability.',
+        problem: 'Subscription upgrades via Razorpay needed strict protection against spoofed or replayed webhook events.',
+        solution: 'Verified raw webhook payloads with HMAC SHA-256 signatures before updating recruiter plan limits.',
       },
       {
-        problem: 'Enabling autonomous AI agents to query candidate profiles and execute recruitment actions without compromising data security.',
-        solution: 'Engineered a native Model Context Protocol (MCP) server using Spring AI over SSE, exposing fine-grained tools (CandidateMcpTools, JobMcpTools) with strict RBAC authorization.',
+        problem: 'Container cold starts caused noticeable delays during automated screening runs.',
+        solution: 'Engineered asynchronous @Scheduled cron batch processors and keep-alive pings to keep response times consistent.',
       },
     ],
     keyOutcomes: [
-      'Cut candidate screening turnaround time by over 70% with Spring AI, MCP server, and Gemini ATS scoring',
-      'Achieved 99.9% auth service availability through multi-tier Redis TLS caching and in-memory JVM failover',
-      '~85% API latency reduction via asynchronous scheduled cron batch processors and keep-alive pingers',
-      'Tamper-proof monetization via cryptographically verified Razorpay webhooks and tiered subscriptions',
+      '88 REST APIs across 20 controllers supporting 3 user roles',
+      '50% faster session validation via Redis caching + Bucket4j rate limiting',
+      '20 automated JUnit tests running on every GitHub Actions CI/CD push',
+      'End-to-end Razorpay subscription billing with verified webhooks',
     ],
   },
   {
     id: 'milk-management-system',
-    title: 'Milk Management System (Smart Dairy Operations & Billing)',
-    subtitle: 'Full-stack dairy SaaS platform with AI/OCR handwritten register digitization & mobile PWA',
-    badge: 'Full-Stack SaaS & AI/OCR',
+    title: 'Milk Management System',
+    subtitle: 'Bilingual dairy billing, handwritten OCR & PWA platform with 67 REST APIs',
+    badge: 'Full-Stack + Mobile PWA',
+    metrics: ['67 REST APIs', '14 Controllers', '11 Collections'],
     isProfessional: false,
     description:
-      'A scalable full-stack dairy management platform digitizing end-to-end milk collection, bilingual customer ledgers, daily shift procurement, and automated billing. Integrates an AI-powered OCR pipeline (Gemini Vision API & Tesseract OCR) to scan and digitize handwritten Hindi/English registers into atomic ledger entries, paired with a Capacitor cross-platform mobile PWA.',
+      'Developed a bilingual (Hindi & English) dairy operations platform that replaces paper registers with digital shift tracking, automated monthly billing, and customer passbooks. Built with 67 REST APIs across 14 controllers and 11 MongoDB collections, plus a React 18 PWA packaged as an Android APK.',
     contributions: [
-      'Full-Stack System Architecture: Architected a scalable full-stack dairy management platform using Spring Boot 3 (Java 21), MongoDB Atlas, and React 18 (Vite) to digitize end-to-end milk collection, inventory management, billing, and customer ledgers.',
-      'Automated Register OCR & Handwritten Digitization: Engineered an AI-powered OCR pipeline using Google Gemini Vision API & Tesseract to scan handwritten Hindi/English milk registers with 88%+ confidence, featuring an interactive human-in-the-loop verification workflow before ledger commit.',
-      'Bilingual Search & Phonetic Matching Engine: Implemented an intelligent bilingual search system (Hindi & English) with transliteration and phonetic fallback algorithms, enabling operators to look up customers seamlessly in both Devanagari script and Latin text.',
-      'Dynamic Tiered Pricing & Rate Engine: Designed an automated milk pricing engine supporting date-effective pricing, animal types (Cow vs. Buffalo), and customized rates per customer, completely replacing manual calculations and eliminating billing discrepancies.',
-      'Split-Shift Daily Milk Ledger: Developed daily procurement tracking supporting Morning/Evening shift entries, automated Absent/Present status derivation, mandatory operator notes for zero-quantity records, and real-time ledger updates.',
-      'Automated Billing & Invoice Generation: Created an automated monthly billing engine with BigDecimal precision aggregating daily milk records, calculating deductions/advances, and generating downloadable PDF invoices with QR-based digital payment links.',
-      'Cross-Platform Mobile PWA & Capacitor Android App: Configured Capacitor 8 and modern PWA service workers with offline asset caching and APK builds, delivering an app-store-ready Android app with smooth 60fps mobile touch interactions.',
-      'Real-Time 1-on-1 Customer Support Chat: Built a bidirectional in-app chat system with auto-refresh polling, unread badges, quick-reply templates, and in-conversation text search between dairy administrators and customers.',
-      'Secure Multi-Role RBAC & JWT Authentication: Implemented Spring Security 6 with stateless JWT tokens, enforcing Role-Based Access Control (Admin vs. Customer) with BCrypt password hashing, session revocation, and secure route guards.',
-      'Customer Onboarding & Notification Service: Built an adaptive customer registration workflow allowing immediate account creation with gradual profile enrichment and automated alerts for transaction updates and bill releases.',
-      'Responsive Glassmorphism & Accessible UI/UX: Designed a modern, dark/light theme responsive dashboard in React with Vanilla CSS Modules & Lucide Icons, optimized for desktop operators and low-bandwidth mobile environments in rural areas.',
-      'Data Consistency & MongoDB Transaction Management: Structured custom sequence generators for auto-incrementing customer codes (customer_10001+), milk entry IDs, and invoice IDs with atomic operations to prevent duplicate sequence collision during concurrent write spikes.',
-      'Comprehensive Financial Ledger & Payment Reconciliation: Developed customer balance sheets tracking cash advances, partial online payments, pending dues, and ledger history with export capabilities (Excel/PDF) for audit readiness.',
-      'Performance & Build Optimization: Optimized frontend asset bundling with Vite tree-shaking and dynamic imports, reducing production bundle size to under 650 KB gzip and achieving sub-second initial page load times.',
-      'Production CI/CD & Cloud Deployment: Configured containerized deployments with Docker, AWS EC2, S3 asset storage, Load Balancer, and automated build scripts for seamless continuous deployment.',
+      'Architected 67 REST APIs across 14 controllers and 11 MongoDB collections to digitize daily milk collection, pricing, and customer ledgers.',
+      'Built an automated monthly billing engine using BigDecimal precision for historical rates, carried-forward balances, partial payments, and bilingual PDF invoices.',
+      'Engineered an OCR pipeline with Google Gemini Vision and Tesseract OCR to digitize handwritten Hindi and English registers with human-in-the-loop verification.',
+      'Added bilingual Hindi/English customer search with Devanagari transliteration and phonetic fallback.',
+      'Implemented morning and evening split-shift procurement tracking, date-effective Cow/Buffalo rates, and automated absent/present notes.',
+      'Packaged the React 18 Vite app as a cross-platform PWA and Capacitor Android APK with offline caching under 650 KB gzip.',
+      'Built 1-on-1 admin-customer support chat with unread badges, quick replies, and message search.',
+      'Secured Admin and Customer portals using Spring Security 6, stateless JWT, BCrypt hashing, and atomic MongoDB sequence generators.',
+      'Deployed on AWS EC2 using GitHub Actions for automated deployment and wrote 12 JUnit tests.',
     ],
     technologies: [
       'Java 21',
-      'Spring Boot 3.3',
+      'Spring Boot 3',
       'React 18',
       'Vite',
       'MongoDB Atlas',
-      'Google Gemini Vision API',
-      'Tesseract OCR',
-      'Capacitor (Android APK)',
+      'Gemini Vision & OCR',
+      'Capacitor Android APK',
       'Spring Security 6',
-      'JWT & RBAC',
-      'PWA Service Workers',
-      'Docker',
-      'AWS (EC2, S3)',
+      'AWS EC2 & S3',
+      'GitHub Actions',
+      'JUnit 5',
     ],
     githubUrl: 'https://github.com/parthsharma1-art/MilkManagementSystem-Frontend',
     demoUrl: 'https://milk-management-system1.vercel.app/',
     architectureSummary:
-      'Spring Boot 3 backend leveraging MongoDB atomic sequence generators and BigDecimal precision accounting, paired with an intelligent OCR pipeline utilizing Gemini Vision API and Tesseract OCR. Fronted by a Vite React 18 responsive PWA compiled to a native Android APK via Capacitor 8 for rural, offline-tolerant mobile use.',
+      'Spring Boot 3 backend backed by 11 MongoDB Atlas collections, atomic ID sequence generators, and BigDecimal accounting. Connected to a Vite + React 18 PWA and Capacitor Android build, deployed automatically to AWS EC2 via GitHub Actions.',
     challenges: [
       {
-        problem: 'Deciphering illegible handwritten milk collection registers written by rural operators in mixed Hindi/English scripts without ledger corruption.',
-        solution: 'Engineered a dual OCR pipeline combining Google Gemini Vision API and Tesseract OCR with an interactive human-in-the-loop verification workflow before ledger commit, achieving 88%+ scan confidence.',
+        problem: 'Handwritten dairy registers mix Hindi and English text and often contain messy ink or corrections.',
+        solution: 'Combined Gemini Vision API and Tesseract OCR with a human-in-the-loop review screen before committing entries to the ledger.',
       },
       {
-        problem: 'Floating-point rounding errors and sequence collision risks during simultaneous shift-entry writes by multiple milk collectors.',
-        solution: 'Enforced strict BigDecimal arithmetic across all billing engines and structured custom MongoDB atomic sequence generators for unique customer codes and entry IDs.',
+        problem: 'Monthly invoices with changing historical milk prices, cash advances, and partial payments are prone to rounding errors.',
+        solution: 'Built the billing calculator strictly with Java BigDecimal and historical rate snapshots so every rupee reconciles cleanly.',
       },
       {
-        problem: 'Delivering desktop-grade ledger functionality to dairy operators in low-bandwidth rural conditions and mobile smartphones.',
-        solution: 'Configured Capacitor 8 with offline PWA service worker asset caching and Vite tree-shaking (<650 KB gzip bundle), ensuring smooth 60fps mobile touch performance.',
+        problem: 'Rural dairy operators need fast lookups on slow mobile connections.',
+        solution: 'Added bilingual phonetic search, Vite bundle splitting (<650 KB gzip), and PWA service worker caching.',
       },
     ],
     keyOutcomes: [
-      '88%+ confidence handwritten register OCR parsing with human-in-the-loop ledger verification',
-      '100% elimination of manual pricing discrepancies through automated BigDecimal shift calculation',
-      'Dual deployment: Live Web SaaS + Capacitor Android APK with offline PWA caching under 650 KB gzip',
-      'Sub-second bilingual customer lookups across Devanagari and Latin script with phonetic fallback',
+      '67 REST APIs across 14 controllers and 11 MongoDB collections',
+      'Automated bilingual PDF invoices with historical rates and carried balances',
+      '12 JUnit tests with automated GitHub Actions deployment to AWS EC2',
+      'Works on Web, PWA, and Android APK via Capacitor',
     ],
   },
   {
     id: 'url-based-rag-system',
     title: 'URL-Based RAG System',
-    subtitle: 'Retrieval-Augmented Generation with Spring AI & MongoDB Atlas Vector Search',
+    subtitle: 'Retrieval-Augmented Generation using Java, Spring AI & MongoDB Atlas Vector Search',
     badge: 'AI & Vector Search',
+    metrics: ['Spring AI', 'Vector Search'],
     isProfessional: false,
     description:
-      'A Retrieval-Augmented Generation pipeline that ingests web pages, chunks content, generates embeddings, and stores vectors in MongoDB Atlas for semantic search. Exposed REST APIs for content ingestion and querying that return answers grounded in the source pages.',
+      'A Retrieval-Augmented Generation backend that fetches web pages, splits them into overlapping chunks, generates vector embeddings, and indexes them in MongoDB Atlas Vector Search so users can ask natural-language questions grounded directly in the source pages.',
     contributions: [
-      'Built a Retrieval-Augmented Generation pipeline that ingests web pages, chunks content, and generates embeddings',
-      'Stored high-dimensional vectors in MongoDB Atlas for cosine similarity semantic search',
-      'Exposed REST APIs for content ingestion and querying that return answers grounded in the source pages',
-      'Engineered overlapping token chunking preserving continuous semantic context across web documents',
+      'Built a Java and Spring AI ingestion pipeline that scrapes web pages and splits content into overlapping token chunks.',
+      'Generated embeddings and stored them in MongoDB Atlas Vector Search for fast cosine similarity retrieval.',
+      'Exposed clean REST APIs for URL ingestion and grounded Q&A responses.',
+      'Applied similarity thresholding to pass only the most relevant source chunks into the LLM prompt, cutting down hallucinations.',
     ],
     technologies: [
       'Java',
@@ -173,21 +149,21 @@ const projectsData: ProjectData[] = [
     githubUrl: 'https://github.com/parthsharma1-art/URL-based-RAG-system',
     demoUrl: null,
     architectureSummary:
-      'Document ingestion and semantic retrieval pipeline built with Spring AI. Web pages are ingested and split into overlapping text chunks, embedded into vector representations, and indexed in MongoDB Atlas Vector Search for low-latency cosine similarity retrieval.',
+      'Spring AI ingestion and query service: incoming URLs are parsed, chunked with overlap to preserve context, embedded, and indexed in MongoDB Atlas Vector Search for top-k semantic retrieval.',
     challenges: [
       {
-        problem: 'Preventing LLM hallucination and preserving exact factual accuracy from ingested web documentation.',
-        solution: 'Implemented similarity search thresholding to pass only top-k relevant grounded chunks into the LLM synthesis context window.',
+        problem: 'Splitting long web pages at fixed boundaries often cuts mid-sentence and breaks context.',
+        solution: 'Implemented overlapping token chunking so adjacent segments retain full semantic continuity.',
       },
       {
-        problem: 'Ingesting variable length web pages without losing contextual continuity across splits.',
-        solution: 'Engineered an overlapping token chunking strategy ensuring continuous context across chunk boundaries.',
+        problem: 'Keeping LLM answers strictly tied to the ingested webpage instead of generic model knowledge.',
+        solution: 'Filtered vector matches with a similarity threshold before assembling the grounded context prompt.',
       },
     ],
     keyOutcomes: [
-      'Sub-second semantic vector similarity search via MongoDB Atlas',
-      'Fully grounded answers referencing original URL source pages',
-      'Clean Spring AI architecture with extensible provider abstractions',
+      'Sub-second semantic retrieval using MongoDB Atlas Vector Search',
+      'Grounded Q&A answers referencing ingested URL content',
+      'Modular Spring AI service design ready for any LLM provider',
     ],
   },
 ]
@@ -196,157 +172,131 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null)
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 relative">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+    <section id="projects" className="py-20 px-4 sm:px-6 border-t border-white/[0.07]">
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
           <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">
-              Selected Work
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100 mt-4 mb-2">
-              Featured Projects
-            </h2>
-            <p className="text-slate-400 max-w-xl text-sm sm:text-base">
-              Production-grade systems and platforms engineered with Java 21, Spring Boot, Spring AI, distributed caching, OCR pipelines, and mobile PWAs.
+            <p className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">
+              Projects
             </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">
+              Selected work I&apos;ve built end to end.
+            </h2>
           </div>
           <a
             href="https://github.com/parthsharma1-art"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-sky-400 transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-zinc-100 transition-colors"
           >
-            <span>View all on GitHub</span>
+            <span>All repositories on GitHub</span>
             <ArrowUpRight size={14} />
           </a>
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="space-y-8">
-          {projectsData.map((project, idx) => (
-            <motion.div
+        {/* Clean Project Stack */}
+        <div className="space-y-6">
+          {projectsData.map((project) => (
+            <article
               key={project.id}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.6 }}
-              className="glass-card rounded-2xl p-5 sm:p-8 border border-slate-800/80 hover:border-sky-500/30 relative overflow-hidden group bg-surface-card/60"
+              className="surface-panel rounded-xl p-6 sm:p-7"
             >
-              <div className="grid lg:grid-cols-12 gap-8 items-start">
-                {/* Project Left Info */}
-                <div className="lg:col-span-8 flex flex-col justify-between h-full">
-                  <div>
-                    {/* Badges */}
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                        {project.badge}
-                      </span>
-                    </div>
-
-                    {/* Title & Description */}
-                    <h3 className="text-2xl font-bold text-slate-100 mb-2 group-hover:text-sky-300 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                      {project.description}
-                    </p>
-
-                    {/* Key Contributions Checklist */}
-                    <div className="mb-6">
-                      <div className="flex items-center justify-between mb-2.5">
-                        <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                          Key Engineering Highlights:
-                        </p>
-                        <span className="text-[11px] font-mono text-sky-400/80">
-                          {project.contributions.length} technical points · Click Case Study for full breakdown
-                        </span>
-                      </div>
-                      <ul className="grid sm:grid-cols-2 gap-2.5">
-                        {project.contributions.slice(0, 4).map((c, i) => (
-                          <li
-                            key={i}
-                            className="flex items-start gap-2 text-xs text-slate-300 leading-normal"
-                          >
-                            <span className="text-sky-400 mt-0.5 shrink-0 font-bold">▸</span>
-                            <span>{c}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Technologies Badges */}
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/60">
-                    {project.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900/90 text-slate-300 border border-slate-800"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+              {/* Top Meta + Links */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-mono text-sky-400">
+                    {project.badge}
+                  </span>
+                  {project.metrics?.map((metric) => (
+                    <span
+                      key={metric}
+                      className="text-[11px] font-mono text-zinc-400 px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07]"
+                    >
+                      {metric}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Project Right Column: Architecture Box & Actions */}
-                <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-4">
-                  <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <div className="flex items-center gap-2 text-sky-400 mb-2">
-                      <Server size={15} />
-                      <span className="text-[11px] font-mono font-semibold uppercase">
-                        Architecture Focus
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-400 leading-relaxed font-sans line-clamp-4">
-                      {project.architectureSummary}
-                    </p>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-100 hover:text-white text-xs font-semibold border border-slate-700 hover:border-sky-500/50 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/25 text-xs text-zinc-300 hover:text-white transition-colors"
                     >
-                      <span>View Case Study ({project.contributions.length} Highlights)</span>
-                      <ArrowUpRight size={14} className="text-sky-400" />
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors flex items-center justify-center gap-1.5"
-                        >
-                          <Github size={13} />
-                          <span>Code</span>
-                        </a>
-                      )}
-                      {project.demoUrl && (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 py-2 px-3 rounded-xl bg-sky-500 text-slate-950 text-xs font-semibold hover:bg-sky-400 transition-colors flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(56,189,248,0.3)]"
-                        >
-                          <ExternalLink size={13} />
-                          <span>Live Demo</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                      <Github size={13} />
+                      <span>Code</span>
+                    </a>
+                  )}
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition-colors"
+                    >
+                      <ExternalLink size={13} />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
                 </div>
               </div>
-            </motion.div>
+
+              {/* Title & Description */}
+              <h3 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-2">
+                {project.title}
+              </h3>
+              <p className="text-sm text-zinc-400 leading-relaxed mb-5 max-w-3xl">
+                {project.description}
+              </p>
+
+              {/* Highlights */}
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mb-6">
+                {project.contributions.slice(0, 4).map((c, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-2 text-xs text-zinc-300 leading-relaxed"
+                  >
+                    <span className="text-zinc-500 mt-0.5 shrink-0">—</span>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Bottom Bar: Stack + Case Study Trigger */}
+              <div className="pt-4 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.technologies.slice(0, 8).map((t) => (
+                    <span
+                      key={t}
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.03] text-zinc-400 border border-white/[0.06]"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                  {project.technologies.length > 8 && (
+                    <span className="text-[11px] font-mono px-2 py-0.5 text-zinc-500">
+                      +{project.technologies.length - 8} more
+                    </span>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+                >
+                  <span>Read case study ({project.contributions.length} points)</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* Case Study Modal */}
       <ProjectCaseStudyModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

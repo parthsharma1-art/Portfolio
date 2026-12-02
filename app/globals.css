@@ -8,101 +8,63 @@ html {
 }
 
 body {
-  background-color: #07080c;
-  color: #ededed;
-  font-family: 'Inter', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  background-color: #0a0b0e;
+  color: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ── Scrollbar ─────────────────────────────── */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #07080c; }
-::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+::-webkit-scrollbar-track { background: #0a0b0e; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
 
-/* ── Scroll-progress bar ───────────────────── */
+/* Subtle top reading bar */
 #scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2px;
   z-index: 9999;
-  background: linear-gradient(90deg, #38bdf8, #818cf8, #10b981);
+  background: #38bdf8;
   transition: width 0.1s linear;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
 }
 
-/* ── Refined Glass Tokens (parthh.in inspired) ─ */
-.glass-pill {
-  background: rgba(14, 17, 24, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Clean tactile surfaces */
+.surface-panel {
+  background: #111318;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.surface-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Keep legacy helper names mapped cleanly so modals/scroll UI stay consistent */
+.glass {
+  background: rgba(17, 19, 24, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
-  background: rgba(15, 17, 26, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #111318;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease;
 }
+
 .glass-card:hover {
-  border-color: rgba(56, 189, 248, 0.25);
-  box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.5), 0 0 25px -5px rgba(56, 189, 248, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
-.glass {
-  background: rgba(17, 20, 31, 0.65);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-/* ── Gradient text ─────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #38bdf8;
 }
 
-.gradient-accent {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Shimmer & Glows ───────────────────────── */
 .btn-glow {
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-  transition: box-shadow 0.3s ease, transform 0.2s ease;
-}
-.btn-glow:hover {
-  box-shadow: 0 0 32px rgba(56, 189, 248, 0.5);
-}
-
-/* ── Status badge pulse ────────────────────── */
-@keyframes ping-slow {
-  0% { transform: scale(1); opacity: 0.8; }
-  70% { transform: scale(1.8); opacity: 0; }
-  100% { transform: scale(1.8); opacity: 0; }
-}
-.badge-ping {
-  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-/* ── Subtle grid background ────────────────── */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-}
-
-.bg-dot-pattern {
-  background-size: 24px 24px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
